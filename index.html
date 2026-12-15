@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flow Inc Ink | Tattoos and body piercings, Boulders Mall Midrand</title>
+<meta name="description" content="Plan your tattoo or piercing, see an estimate and book a slot with Flow Inc Ink at Boulders Shopping Centre, Midrand.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f0f11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flow Inc Ink | Plan it. Price it. Book it.">
+<meta property="og:description" content="Tattoos and body piercings at Boulders Mall, Midrand. Plan your piece, see an estimate and book your slot.">
+<meta property="og:image" content="https://oratilemofokeng.github.io/flow-inc-ink-sample/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="photos/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="badge"><img src="photos/logo.jpg" alt=""></div>
+  <svg class="wave" viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0 260C150 200 260 320 420 250S700 150 860 240 1080 300 1200 220"/><path d="M0 310C170 250 300 360 470 300S760 210 900 290 1100 330 1200 280"/><path d="M0 360C190 320 320 400 500 350S780 280 940 340 1120 370 1200 340"/></svg>
+</div>
+
+<nav class="top" aria-label="Main">
+  <a class="logo" href="#hero" aria-label="Flow Inc Ink home"><img src="photos/logo.jpg" alt="">
+    <span>Flow Inc Ink<small>Tattoos &amp; body piercings</small></span></a>
+  <ul>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#work">The work</a></li>
+    <li><a href="#tattoo">Tattoo planner</a></li>
+    <li><a href="#piercing">Piercings</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="btn pri sm" href="#book" data-book>Book now</a>
+</nav>
+
+<header id="hero" class="dotted">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono">Boulders Mall &middot; Midrand</p>
+        <h1 aria-label="Plan it. Price it. Book it.">
+          <span class="ln"><span>Plan it.</span></span>
+          <span class="ln"><span>Price it.</span></span>
+          <span class="ln"><span class="chrome">Book it.</span></span>
+        </h1>
+        <p class="lede">Tattoos and body piercings by Flow Inc Ink. Tap where you want it, see roughly how long it takes and what it costs, then lock in your slot without the back and forth.</p>
+        <div class="cta-row">
+          <a class="btn pri" href="#book" data-book>Start booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="#tattoo">Plan a tattoo</a>
+          <a class="btn ghost" href="#piercing">Build a piercing look</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="#fff"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg>4.7 on Google (164 reviews)</span>
+          <span class="chip"><i class="dot"></i>Walk-ins welcome</span>
+        </div>
+      </div>
+      <div class="deckwrap" id="deckwrap">
+        <svg class="ring-text" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rc" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><text><textPath href="#rc">Flow Inc Ink &#183; tattoos &amp; body piercings &#183; Midrand &#183; </textPath></text></svg>
+        <div class="deck" id="deck" aria-label="Recent work from Flow Inc Ink. Swipe to flick through, tap to open."></div>
+        <p class="deckhint mono"><i></i>Swipe the stack</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<section id="doors" aria-label="Three ways in">
+  <div class="wrap doors">
+    <a class="door rv" href="#book" data-book><img src="photos/at-work.jpg" alt="" loading="lazy"><span class="n mono">01 &middot; Booking</span><h3>Book your slot</h3><p>Tattoo, piercing or both. Pick your artist and time, see the estimate, confirm on WhatsApp, email or Instagram.</p><span class="go">Start booking <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="door rv" href="#tattoo"><img src="photos/koi-fineline.jpg" alt="" loading="lazy"><span class="n mono">02 &middot; Tattoo planner</span><h3>Plan your tattoo</h3><p>Tap one spot or several, set size and style, and watch the time and price estimate move.</p><span class="go">Open planner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="door rv" href="#piercing"><img src="photos/curated-ear.jpg" alt="" loading="lazy"><span class="n mono">03 &middot; Piercing builder</span><h3>Build your look</h3><p>Stack piercings on a sculpted ear or face, read the care notes, and send the whole look to booking.</p><span class="go">Open builder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<section id="book" style="background:var(--bg2)">
+  <div class="glow"></div>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">The booking system</p><h2 class="rv">Book in a minute. No back and forth.</h2></div>
+      <p class="lede rv">Choose tattoo, piercing or both. Your planner picks carry over with an estimate, and your booking lands with the studio on WhatsApp, email or Instagram, whichever you prefer.</p>
+    </div>
+    <div class="book-grid">
+      <div class="glass hl wiz" id="wizard" aria-live="polite"></div>
+      <aside class="glass aside" id="summary" aria-label="Your booking so far"></aside>
+    </div>
+
+    <div class="after" id="after">
+      <div>
+        <p class="eyebrow mono">After you book</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,3.1rem)">Messages that send themselves.</h2>
+        <p class="lede" style="margin-top:16px">Confirmation straight away, a reminder the day before, and aftercare check-ins once you are done. Wording is a draft for the studio to approve.</p>
+        <div class="tabs" role="tablist" id="wtabs">
+          <button class="tab" role="tab" aria-selected="true" data-w="confirm">Confirmation</button>
+          <button class="tab" role="tab" aria-selected="false" data-w="remind">Reminder</button>
+          <button class="tab" role="tab" aria-selected="false" data-w="care">Aftercare</button>
+        </div>
+        <ul class="legend" id="wlegend"></ul>
+      </div>
+      <div class="phone" aria-label="Example WhatsApp thread"><div class="scr">
+        <div class="wa-top"><img src="photos/logo.jpg" alt=""><div><b>Flow Inc Ink</b><small>Automatic messages (demo)</small></div></div>
+        <div class="wa-body" id="wbody"></div>
+      </div></div>
+    </div>
+
+    <div class="glass owner" id="owner">
+      <div class="owner-head">
+        <div>
+          <p class="eyebrow mono">The studio's side</p>
+          <h3 style="font-size:1.9rem">Every booking, one screen.</h3>
+          <p class="lede" style="font-size:.95rem;margin-top:8px">Bookings from WhatsApp, email and Instagram land in one list with the brief, estimate and deposit status. Make a booking above and watch it appear. Demo data, not real clients.</p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="otabs" id="otabs">
+        <button aria-pressed="true" data-o="all">All</button>
+        <button aria-pressed="false" data-o="Artist 1">Artist 1</button>
+        <button aria-pressed="false" data-o="Artist 2">Artist 2</button>
+        <button aria-pressed="false" data-o="Piercer 1">Piercer 1</button>
+      </div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">The work</p><h2 class="rv">Fresh from the studio.</h2></div>
+      <p class="lede rv">Recent pieces and piercings from the Flow Inc Ink Instagram. Tap any photo to open it and zoom in.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter the work">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="tattoo">Tattoos</button><button aria-pressed="false" data-f="piercing">Piercings</button><button aria-pressed="false" data-f="studio">Studio</button>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="wrap strip-nav">
+    <a class="btn ghost sm" href="https://instagram.com/flow_inc_ink" target="_blank" rel="noopener">More on Instagram</a>
+    <div class="arr"><button id="sPrev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="sNext" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+
+<section id="tattoo" class="dotted">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">Tattoo planner</p><h2 class="rv">Where, how big, what it costs.</h2></div>
+      <p class="lede rv">Tap one spot or several. Each spot becomes its own piece with a size, style and detail level, and the time and price estimate adds them up for your booking.</p>
+    </div>
+    <div class="plan">
+      <div class="studio-stage rv">
+        <div class="stage-top">
+          <div class="seg" role="group" aria-label="Body view"><button aria-pressed="true" data-v="front">Front</button><button aria-pressed="false" data-v="back">Back</button></div>
+          <div class="skins" role="group" aria-label="Skin tone"></div>
+        </div>
+        <div class="figwrap" id="figwrap"></div>
+        <p class="figcap" id="figcap">Tap the glowing points. Pick as many as you like.</p>
+      </div>
+      <div class="ctrl rv">
+        <div><h4>Your pieces <b id="pcount"></b></h4><div class="pieces" id="pieces"></div></div>
+        <div><h4>Size <b id="szl"></b></h4><div class="pills" id="sizes"></div></div>
+        <div><h4>Style <b id="stl"></b></h4><div class="pills" id="styles"></div></div>
+        <div><h4>Detail <b id="dtl"></b></h4><div class="pills" id="details"></div></div>
+        <div class="result" id="result"></div>
+        <div class="upload" id="upload">
+          <h4 style="margin:0">Reference images</h4>
+          <p>Add photos or sketches you like, up to 3. They stay on your device in this demo.</p>
+          <div class="thumbs" id="thumbs"></div>
+          <div><label class="btn ghost sm" style="cursor:pointer">Add an image<input id="file" type="file" accept="image/*" multiple class="sr"></label></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piercing" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow mono">Piercing builder</p><h2 class="rv">Stack it. See it. Book it.</h2></div>
+      <p class="lede rv">Tap spots on the ear or face to read about each one. Add as many as you like to build your look, pick a jewellery finish, and send it all to booking with an estimate.</p>
+    </div>
+    <div class="pierce">
+      <div class="studio-stage rv" id="pstage">
+        <div class="stage-top">
+          <div class="seg" role="group" aria-label="Area"><button aria-pressed="true" data-a="ear">Ear</button><button aria-pressed="false" data-a="face">Face</button></div>
+          <div class="skins" role="group" aria-label="Skin tone"></div>
+        </div>
+        <div class="pfig" id="pfig"></div>
+        <div class="realwork"><img src="photos/curated-ear.jpg" alt="A curated ear by Flow Inc Ink" data-lb="curated-ear"><img src="photos/labret.jpg" alt="A labret piercing" data-lb="labret"><span>Real work from the studio. Tap to view.</span></div>
+      </div>
+      <div class="rv">
+        <div class="glass hl panel" id="ppanel"></div>
+        <div class="glass look" id="look"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" class="light" style="padding-block:clamp(70px,9vw,120px)">
+  <div class="wrap proof">
+    <div class="rv"><div class="score">4.7</div><div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5l-6.3 3.6 1.5-7L2 9.3l7-.8z" opacity=".35"/></svg></div><small class="mono" style="display:block;margin-top:14px;color:#66666e">On Google &middot; 164 reviews</small></div>
+    <div class="themes rv">
+      <div class="theme"><b>The artists</b><span>What reviewers keep coming back to</span></div>
+      <div class="theme"><b>First tattoos and piercings</b><span>A lot of people start their journey here</span></div>
+      <div class="theme"><b>A clean, comfortable studio</b><span>Mentioned again and again</span></div>
+      <div class="theme"><b>Aftercare, explained</b><span>Clear steps so you heal well</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="dotted">
+  <div class="wrap visit">
+    <div>
+      <p class="eyebrow mono">Visit or get in touch</p>
+      <h2 class="rv">Boulders Mall, Midrand.</h2>
+      <p class="lede" style="margin-top:16px">Book here, or message the studio the way you like. Walk-ins are welcome too.</p>
+      <div class="vlist">
+        <a class="vitem glass" id="vWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.2-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span><small>WhatsApp</small><b>060 618 4165</b></span></a>
+        <button class="vitem glass" data-phone><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Call or copy</small><b>060 618 4165</b></span></button>
+        <a class="vitem glass" id="vMail" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span><small>Email</small><b>Incorporatedflow@gmail.com</b></span></a>
+        <a class="vitem glass" href="https://ig.me/m/flow_inc_ink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram DM</small><b>@flow_inc_ink</b></span></a>
+        <a class="vitem glass" id="vMap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>Directions</small><b>Shop M3a, Boulders Shopping Centre, 1685 Old Pretoria Rd, Halfway House Estate</b></span></a>
+      </div>
+      <div class="hours"><b>Opening hours:</b> to be confirmed with the studio and shown here.</div>
+    </div>
+    <div class="vphoto rv"><img src="photos/studio.jpg" alt="Inside the Flow Inc Ink studio" loading="lazy" data-lb="studio" style="cursor:zoom-in"><div class="glass lab"><b>Flow Inc Ink</b><span>Shop M3a, Boulders Shopping Centre, Midrand</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="#hero"><img src="photos/logo.jpg" alt=""><span>Flow Inc Ink<small>Tattoos &amp; body piercings</small></span></a><p style="margin-top:16px;font-size:.92rem;max-width:30ch">Boulders Mall, Midrand. 4.7 on Google (164 reviews). Walk-ins welcome.</p></div>
+      <div><h5>Tattoos</h5><ul id="fTat"></ul></div>
+      <div><h5>Piercings</h5><ul id="fPie"></ul></div>
+      <div><h5>Get in touch</h5><ul><li><button data-phone>060 618 4165</button></li><li><a id="fMail" target="_blank" rel="noopener">Incorporatedflow@gmail.com</a></li><li><a href="https://instagram.com/flow_inc_ink" target="_blank" rel="noopener">Instagram</a></li><li><a id="fMap" target="_blank" rel="noopener">Directions</a></li></ul></div>
+    </div>
+    <p class="tiny">Prices shown are example estimates for this demo, based on typical Johannesburg studio rates. Flow Inc Ink sets its own prices, services and hours. Healing notes are general information, not medical advice. Photos from @flow_inc_ink on Instagram. Sample site and booking demo made by ISO Ltd for Flow Inc Ink. Nothing here is a real booking or charge.</p>
+    <div class="wm" aria-hidden="true">Flow Inc Ink</div>
+  </div>
+</footer>
+
+<a class="bookpill" id="bookpill" href="#book" data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Book<em id="bpEst"></em></a>
+
+<div class="fab" id="fab">
+  <div class="items">
+    <a class="it" id="fabWa" target="_blank" rel="noopener"><i style="background:#25b875;color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.2-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></i><span><small>WhatsApp</small>060 618 4165</span></a>
+    <button class="it" data-phone><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><span><small>Call</small>060 618 4165</span></button>
+    <a class="it" id="fabMail" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><small>Email</small>Incorporatedflow@gmail.com</span></a>
+    <a class="it" href="https://ig.me/m/flow_inc_ink" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></i><span><small>Instagram DM</small>@flow_inc_ink</span></a>
+  </div>
+  <button class="main" id="fabMain" aria-expanded="false" aria-label="Contact options"><span>Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
