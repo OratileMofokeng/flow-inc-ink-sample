@@ -206,7 +206,7 @@ $$('[data-lb]').forEach(im => im.addEventListener('click', () => lightbox(PHOTOS
 })();
 
 /* marquee */
-(function () { const w = ['Fine line', 'Florals', 'Script', 'Blackwork', 'Curated ears', 'Labrets', 'Dermals', 'Walk-ins welcome', 'Boulders Mall']; const h = w.map(x => `<span>${x}</span>`).join(''); $('#mq').innerHTML = h + h })();
+(function () { const w = ['Fine line', 'Florals', 'Script', 'Blackwork', 'Curated ears', 'Labrets', 'Dermals', 'Tongue', 'Belly', 'Walk-ins welcome', 'Boulders Mall']; const h = w.map(x => `<span>${x}</span>`).join(''); $('#mq').innerHTML = h + h })();
 
 /* ---------- gallery strip ---------- */
 (function gallery() {
@@ -284,7 +284,7 @@ function estimate() {
   const sessions = Math.max(1, Math.ceil(hi / 300));
   const plo = Math.max(MIN_FEE, r50(lo / 60 * RATE)), phi = Math.max(plo + 100, r50(hi / 60 * RATE));
   let tag, title, txt;
-  if (hi <= 75) { tag = 'Quick chat'; title = 'A WhatsApp chat is enough'; txt = 'Send your idea and a photo of the spot. The artist confirms the details before the day.' }
+  if (hi <= 75) { tag = 'Quick chat'; title = 'A WhatsApp chat is enough'; txt = 'Small tattoos are welcome as walk-ins, or book to hold your spot. Send your idea and a photo of the spot. The artist confirms the details before the day.' }
   else if (hi <= 200) { tag = 'Short consult'; title = 'A short consult is a good idea'; txt = 'A quick consult locks the design, placement and size before your full session.' }
   else { tag = 'Full consult'; title = 'Start with an in-person consult'; txt = 'This much work usually runs over more than one session. The artist maps it out with you first.' }
   return { lo, hi, sessions, plo, phi, tag, title, txt, mid: (lo + hi) / 2 };
@@ -379,7 +379,7 @@ function paintResult() {
    <div class="bar"><i style="width:${pct}%"></i></div>
    <div class="sugg"><span class="tag">${e.tag}</span><div><b>${e.title}</b><p>${e.txt}</p></div></div>
    <button class="btn ink" id="useT" ${has ? '' : 'disabled'}>${has ? `Book ${T.pieces.length > 1 ? 'these ' + T.pieces.length + ' pieces' : 'this piece'}` : 'Pick a spot to book'} ${ICON.arrow}</button>
-   <p class="fine">Example rates (${R(RATE)} an hour, ${R(MIN_FEE)} minimum) for this demo. Flow Inc Ink sets its own prices, and the artist confirms time and design with you.</p>`;
+   <p class="fine">Example tattoo rates (${R(RATE)} an hour, ${R(MIN_FEE)} minimum) for this demo. The artist confirms the price, time and design with you.</p>`;
   $('#useT').onclick = () => { addType('tattoo'); if (!B.svc.tattoo || /consult/i.test(B.svc.tattoo)) B.svc.tattoo = 'New tattoo'; B.step = Math.max(2, firstInvalid()); B.done = null; renderWiz(); renderSummary(); goBook(); toast(T.pieces.length > 1 ? 'Your pieces are in the booking' : 'Your piece is in the booking') };
 }
 function refresh() {
@@ -410,32 +410,62 @@ up.addEventListener('drop', e => addFiles(e.dataTransfer.files));
    ====================================================================== */
 const SAFE = 'General information only, not medical advice. Healing differs from person to person, and your piercer will give you aftercare that fits you. If it looks very sore, hot or you feel unwell, speak to your piercer or a health professional.';
 const GEN_CARE = 'Wash your hands before touching it, clean it the way your piercer shows you, and leave the jewellery in without twisting it.';
-// prices are example piercing fees based on typical Johannesburg listings (about R300 to R400 for cartilage)
+// prices: Flow Inc Ink's own piercing price list (sent by Oratile, 15 Dec 2026)
+const MOUTH_CARE = 'Keep your mouth clean the way your piercer shows you, and watch that the jewellery does not rub your teeth or gums.';
+const DERM_CARE = 'One anchor sits under the skin, so towels, hair and clothing snagging on it is the main thing to avoid.';
+const DERM_J = ['Gem dermal top', 'Disc dermal top'], DERM_H = 'Often quoted at around 1 to 3 months to settle', DERM_P = 'R600 for one, R1 000 for two';
 const PI = {
   ear: {
-    helix: { n: 'Helix', x: 238, y: 100, p: 350, j: ['Flat-back stud', 'Hoop'], heal: 'Often quoted at around 3 to 6 months, sometimes longer', care: 'Sleeping on that side and hats can irritate it.', desc: 'The upper outer rim of the ear. A popular first cartilage piercing.' },
-    fhelix: { n: 'Forward helix', x: 106, y: 70, p: 350, j: ['Flat-back stud', 'Small hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Hair, glasses and masks can catch on it.', desc: 'The small curve of cartilage at the front of the upper ear, near the face.' },
-    flat: { n: 'Flat', x: 206, y: 92, p: 350, j: ['Flat-back stud'], heal: 'Often quoted at around 4 to 6 months', care: 'It sits flat, so sleeping on that side can irritate it.', desc: 'The flat patch of cartilage in the upper ear, between the rim and the inner ridge.' },
-    rook: { n: 'Rook', x: 140, y: 116, p: 400, j: ['Curved barbell', 'Small hoop'], heal: 'Often quoted at 6 to 12 months, sometimes longer', care: 'Deeper in the ear, so keep headphones gentle.', desc: 'The inner ridge of cartilage above the bowl of the ear.' },
-    daith: { n: 'Daith', x: 114, y: 164, p: 400, j: ['Hoop', 'Curved barbell'], heal: 'Often quoted at 6 to 9 months or longer', care: 'Go slowly with earbuds while it settles.', desc: 'The innermost fold of cartilage, just above the ear canal.' },
-    conch: { n: 'Conch', x: 160, y: 196, p: 400, j: ['Flat-back stud', 'Large hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Phones and earbuds press on it, so keep them wiped clean.', desc: 'The bowl of the ear. Inner conch sits in the middle, outer conch toward the rim.' },
-    snug: { n: 'Snug', x: 192, y: 176, p: 400, j: ['Curved barbell'], heal: 'Often quoted at 6 to 12 months', care: 'A tricky spot to clean, so ask your piercer to show you how.', desc: 'The inner ridge opposite the tragus.' },
-    tragus: { n: 'Tragus', x: 98, y: 214, p: 350, j: ['Flat-back stud', 'Small hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Earbuds and headphones press right on it.', desc: 'The small flap of cartilage in front of the ear canal.' },
-    industrial: { n: 'Industrial', x: 172, y: 36, p: 550, j: ['Long straight barbell'], heal: 'Often quoted at 6 to 12 months', care: 'Two holes on one bar, so it needs extra patience.', desc: 'Two piercings joined by one bar, usually the forward helix and the helix.', bar: [[106, 70], [238, 100]] },
-    lobe: { n: 'Lobe', x: 150, y: 314, p: 250, j: ['Stud', 'Hoop'], heal: 'Often quoted at around 6 to 8 weeks', care: 'Easy to reach, but hands off is the rule.', desc: 'The soft lower part of the ear. The most common place to start.' }
+    lobe: { n: 'Standard earlobe', x: 146, y: 316, p: 200, j: ['Stud', 'Hoop'], heal: 'Often quoted at around 6 to 8 weeks', care: 'Easy to reach, but hands off is the rule.', desc: 'The soft lower part of the ear. The most common place to start.' },
+    ulobe: { n: 'Upper earlobe', x: 178, y: 286, p: 300, j: ['Stud', 'Small hoop'], heal: 'Often quoted at around 2 to 3 months', care: 'Pillows and phones press on it, so go easy on that side.', desc: 'Higher up the lobe, just before the cartilage begins. Made for stacking.' },
+    helix: { n: 'Helix', x: 232, y: 78, p: 200, j: ['Flat-back stud', 'Hoop'], heal: 'Often quoted at around 3 to 6 months, sometimes longer', care: 'Sleeping on that side and hats can irritate it.', desc: 'The upper outer rim of the ear. A popular first cartilage piercing.' },
+    dhelix: { n: 'Double helix', x: 241, y: 138, p: 300, pts: [[243, 127], [238, 152]], j: ['Flat-back studs', 'Hoops'], heal: 'Often quoted at around 3 to 6 months, sometimes longer', care: 'Two fresh piercings side by side, so be extra gentle when you sleep.', desc: 'Two piercings sitting close together on the outer rim.' },
+    fhelix: { n: 'Forward helix', x: 106, y: 70, p: 220, j: ['Flat-back stud', 'Small hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Hair, glasses and masks can catch on it.', desc: 'The small curve of cartilage at the front of the upper ear, near the face.' },
+    industrial: { n: 'Industrial', x: 172, y: 36, p: 300, j: ['Long straight barbell'], heal: 'Often quoted at 6 to 12 months', care: 'Two holes on one bar, so it needs extra patience.', desc: 'Two piercings joined by one bar, usually the forward helix and the helix.', bar: [[110, 60], [234, 92]] },
+    rook: { n: 'Rook', x: 140, y: 116, p: 250, j: ['Curved barbell', 'Small hoop'], heal: 'Often quoted at 6 to 12 months, sometimes longer', care: 'Deeper in the ear, so keep headphones gentle.', desc: 'The inner ridge of cartilage above the bowl of the ear.' },
+    daith: { n: 'Daith', x: 114, y: 164, p: 250, j: ['Hoop', 'Curved barbell'], heal: 'Often quoted at 6 to 9 months or longer', care: 'Go slowly with earbuds while it settles.', desc: 'The innermost fold of cartilage, just above the ear canal.' },
+    conch: { n: 'Conch', x: 160, y: 198, p: 250, j: ['Flat-back stud', 'Large hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Phones and earbuds press on it, so keep them wiped clean.', desc: 'The bowl of the ear. Inner conch sits in the middle, outer conch toward the rim.' },
+    snug: { n: 'Snug', x: 195, y: 172, p: 250, j: ['Curved barbell'], heal: 'Often quoted at 6 to 12 months', care: 'A tricky spot to clean, so ask your piercer to show you how.', desc: 'The inner ridge opposite the tragus.' },
+    tragus: { n: 'Tragus', x: 98, y: 212, p: 200, j: ['Flat-back stud', 'Small hoop'], heal: 'Often quoted at around 3 to 6 months', care: 'Earbuds and headphones press right on it.', desc: 'The small flap of cartilage in front of the ear canal.' },
+    atragus: { n: 'Anti tragus', x: 148, y: 256, p: 220, j: ['Flat-back stud', 'Curved barbell'], heal: 'Often quoted at around 6 to 12 months', care: 'Headphones and sleeping on that side can irritate it.', desc: 'The small ridge of cartilage across from the tragus, just above the lobe.' },
+    orbital: { n: 'Orbital', x: 207, y: 228, p: 250, big: 1, j: ['Large hoop'], heal: 'Often quoted at around 6 to 12 months', care: 'One ring through two holes, so turning or knocking it irritates both.', desc: 'One ring that passes through two holes, so it circles the edge of the ear.' }
   },
   face: {
-    eyebrow: { n: 'Eyebrow', x: 78, y: 152, rot: -62, p: 350, j: ['Curved barbell'], heal: 'Often quoted at around 6 to 8 weeks, sometimes longer', care: 'Fringes, hats and face products can catch on it.', desc: 'Through the outer edge of the brow, on either side.' },
-    nostril: { n: 'Nostril', x: 177, y: 239, p: 350, j: ['Nose stud', 'Small hoop'], heal: 'Often quoted at around 4 to 6 months', care: 'Colds and blowing your nose need extra care.', desc: 'Through the side of the nose, left or right.' },
-    septum: { n: 'Septum', x: 150, y: 251, arc: 1, p: 400, j: ['Hoop', 'Horseshoe'], heal: 'Often quoted at around 2 to 3 months', care: 'Can usually be flipped up while it settles. Your piercer will show you.', desc: 'Through the thin part between the nostrils.' },
-    medusa: { n: 'Medusa', x: 150, y: 272, p: 350, j: ['Flat-back stud'], heal: 'Often quoted at around 2 to 3 months', care: 'Keep make-up and lip products away while it heals.', desc: 'Through the dip above the upper lip, also called a philtrum piercing.' },
-    cheekd: { n: 'Cheek dermal', x: 220, y: 216, p: 450, j: ['Gem dermal top', 'Disc dermal top'], heal: 'Often quoted at around 1 to 3 months to settle', care: 'One anchor sits under the skin, so towels, hair and clothing snagging on it is the main thing to avoid.', desc: 'A single-point piercing, also called a microdermal. A small anchor sits under the skin and a top screws on, so it looks like a gem sitting on the cheekbone.' },
-    eyed: { n: 'Eye corner dermal', x: 70, y: 190, p: 450, j: ['Gem dermal top', 'Disc dermal top'], heal: 'Often quoted at around 1 to 3 months to settle', care: 'Keep make-up, face cloths and glasses clear of it while it settles.', desc: 'A microdermal placed just off the outer corner of the eye. The top can be swapped later for a different gem.' },
-    labret: { n: 'Labret', x: 150, y: 321, p: 350, j: ['Flat-back stud', 'Hoop'], heal: 'Often quoted at around 6 to 12 weeks', care: 'Eating, drinks and toothpaste can affect it. Your piercer will explain mouth care.', desc: 'Below the lower lip, in the centre. Variations sit to the side.' }
+    nostril: { n: 'Nose', x: 177, y: 239, p: 250, j: ['Nose stud', 'Small hoop'], heal: 'Often quoted at around 4 to 6 months', care: 'Colds and blowing your nose need extra care.', desc: 'Through the side of the nose, left or right.' },
+    septum: { n: 'Septum', x: 150, y: 251, arc: 1, p: 300, j: ['Hoop', 'Horseshoe'], heal: 'Often quoted at around 2 to 3 months', care: 'Can usually be flipped up while it settles. Your piercer will show you.', desc: 'Through the thin part between the nostrils.' },
+    eyebrow: { n: 'Vertical eyebrow', x: 78, y: 152, rot: -62, p: 250, j: ['Curved barbell'], heal: 'Often quoted at around 6 to 8 weeks, sometimes longer', care: 'Fringes, hats and face products can catch on it.', desc: 'Through the outer edge of the brow, running top to bottom.' },
+    heyebrow: { n: 'Horizontal eyebrow', x: 216, y: 138, rot: 8, p: 300, j: ['Curved barbell', 'Surface bar'], heal: 'Often quoted at around 2 to 3 months, sometimes longer', care: 'It sits along the skin, so hats and fringes can tug on it.', desc: 'Runs along the line of the brow instead of through it.' },
+    aeyebrow: { n: 'Anti eyebrow', x: 92, y: 216, rot: 28, p: 300, j: ['Curved barbell', 'Surface bar'], heal: 'Often quoted at around 2 to 3 months, sometimes longer', care: 'Keep make-up, face cloths and glasses clear of it while it settles.', desc: 'Below the outer corner of the eye, at the top of the cheekbone.' },
+    labret: { n: 'Labret', x: 150, y: 321, p: 220, j: ['Flat-back stud', 'Hoop'], heal: 'Often quoted at around 6 to 12 weeks', care: 'Eating, drinks and toothpaste can affect it. Your piercer will explain mouth care.', desc: 'Below the lower lip, in the centre. Variations sit to the side.' },
+    medusa: { n: 'Medusa', x: 150, y: 272, p: 250, j: ['Flat-back stud'], heal: 'Often quoted at around 2 to 3 months', care: 'Keep make-up and lip products away while it heals.', desc: 'Through the dip above the upper lip, also called a philtrum piercing.' },
+    monroe: { n: 'Monroe', x: 115, y: 268, p: 250, j: ['Flat-back stud'], heal: 'Often quoted at around 2 to 3 months', care: 'Keep make-up and lip products away while it heals.', desc: 'Above the upper lip and off to one side, like a beauty spot.' },
+    dimple: { n: 'Dimple', x: 82, y: 272, p: 250, j: ['Flat-back stud'], heal: 'Cheeks are slow to settle, often quoted at several months or longer', care: 'Swelling is common early on, so follow what your piercer says about the bar length.', desc: 'Through the cheek, where a natural dimple would sit.' },
+    cheekd: { n: 'Cheek dermal', x: 222, y: 214, p: 600, grp: 'dermal', j: DERM_J, heal: DERM_H, care: DERM_CARE, desc: 'A single-point piercing. A small anchor sits under the skin and a top screws on, so it looks like a gem sitting on the cheekbone.' },
+    eyed: { n: 'Eye corner dermal', x: 65, y: 188, p: 600, grp: 'dermal', j: DERM_J, heal: DERM_H, care: 'Keep make-up, face cloths and glasses clear of it while it settles.', desc: 'A dermal placed just off the outer corner of the eye. The top can be swapped later.' }
+  },
+  mouth: {
+    tongue: { n: 'Tongue', x: 150, y: 222, up: 0, p: 350, j: ['Straight tongue bar'], ball: 1, heal: 'Often quoted at around 4 to 8 weeks', care: MOUTH_CARE, desc: 'Through the centre of the tongue, top to bottom. The classic.' },
+    frog: { n: 'Frog eyes', x: 150, y: 272, up: 0, p: 350, j: ['Curved barbell'], twin: 17, heal: 'Often quoted at around 4 to 8 weeks', care: MOUTH_CARE, desc: 'Two points side by side on top of the tongue, set back from the tip like a pair of eyes.' },
+    snake: { n: 'Snake eyes', x: 150, y: 318, up: 0, p: 350, j: ['Curved barbell'], twin: 13, heal: 'Often quoted at around 4 to 8 weeks', care: MOUTH_CARE + ' Ask your piercer to talk you through this one first.', desc: 'A single bar running sideways through the tip of the tongue, with a ball on each side.' },
+    smiley: { n: 'Smiley', x: 150, y: 124, arc: 1, p: 250, j: ['Small hoop', 'Horseshoe'], heal: 'Often quoted at around 4 to 12 weeks', care: MOUTH_CARE, desc: 'Through the thin web of skin under the top lip. It shows when you smile.' },
+    web: { n: 'Web', x: 150, y: 200, up: 1, p: 250, j: ['Curved barbell', 'Small hoop'], heal: 'Often quoted at around 4 to 8 weeks', care: MOUTH_CARE, desc: 'Through the thin web of skin under the tongue. Only you know it is there until you lift it.' },
+    aweb: { n: 'Anti web', x: 150, y: 253, up: 1, p: 300, j: ['Small hoop', 'Curved barbell'], heal: 'Often quoted at around 4 to 12 weeks', care: MOUTH_CARE, desc: 'Through the thin web of skin inside the bottom lip.' }
+  },
+  body: {
+    belly: { n: 'Belly', x: 150, y: 281, rot: 90, p: 350, j: ['Curved barbell'], heal: 'Often quoted at around 6 to 12 months', care: 'High-waisted jeans and belts rub on it, so go loose while it heals.', desc: 'Through the rim of the navel, usually at the top.' },
+    nipr: { n: 'Right nipple', x: 111, y: 124, p: 300, grp: 'nipple', j: ['Straight barbell', 'Hoop'], heal: 'Often quoted at around 9 to 12 months', care: 'A soft, clean top or bra helps. Towels and seatbelts are the usual snags.', desc: 'One side on its own, or add the left as well for the pair price.' },
+    nipl: { n: 'Left nipple', x: 189, y: 124, p: 300, grp: 'nipple', j: ['Straight barbell', 'Hoop'], heal: 'Often quoted at around 9 to 12 months', care: 'A soft, clean top or bra helps. Towels and seatbelts are the usual snags.', desc: 'One side on its own, or add the right as well for the pair price.' },
+    surface: { n: 'Surface', x: 112, y: 62, rot: 12, p: 400, j: ['Surface bar'], heal: 'Often quoted at around 2 to 3 months, sometimes longer', care: 'Bag straps, collars and seatbelts can drag on it.', desc: 'A bar that runs just under flat skin with both ends showing. Shown on the collarbone, but it can go in other places.' },
+    sternd: { n: 'Chest dermal', x: 150, y: 88, p: 600, grp: 'dermal', j: DERM_J, heal: DERM_H, care: DERM_CARE, desc: 'A single gem that sits flat on the skin, held by a small anchor underneath. Shown on the centre of the chest.' },
+    hipd: { n: 'Hip dermal', x: 98, y: 318, p: 600, grp: 'dermal', j: DERM_J, heal: DERM_H, care: 'Waistbands and belts are the main thing to keep clear of it.', desc: 'A single gem on the hip. Two of them, one each side, is a popular pair.' }
   }
 };
+const AREA_N = { ear: 'Ear', face: 'Face', mouth: 'Oral', body: 'Body' }, FIRST = { ear: 'lobe', face: 'nostril', mouth: 'tongue', body: 'belly' };
+const PAIR = { dermal: ['Dermal implants, pair', 1000], nipple: ['Nipple piercings, both', 500] };
+const NOTE = { dermal: DERM_P, nipple: 'R300 for one, R500 for two' };
+const pName = s => /dermal/i.test(s.n) ? s.n : s.n + ' piercing';
 const TONES = { silver: ['Silver tone', '#e3e6ea', '#7e8792'], gold: ['Gold tone', '#efc768', '#9a7416'], black: ['Black', '#3a3d44', '#0c0c0e'], rose: ['Rose tone', '#efb7a6', '#a86452'] };
-const P = { area: 'ear', sel: null, look: {}, tone: 'silver' };
+const P = { area: 'ear', sel: null, look: {}, tone: 'silver', up: 0 };
 const EAR = 'M150 20C214 16 258 64 248 140C242 186 222 210 208 240C196 266 196 296 176 320C158 342 122 340 118 308C116 288 126 272 122 254C96 242 80 210 80 150C80 72 98 24 150 20Z';
 function earSVG() {
   return `<svg viewBox="0 0 300 380" aria-hidden="true"><defs>
@@ -550,41 +580,105 @@ function jewelSVG(spot, tone, type) {
   if (/barbell/i.test(type)) return `<g filter="url(#jg)"><path d="M${x - 11} ${y + 6}Q${x} ${y - 12} ${x + 11} ${y + 6}" fill="none" stroke="${s}" stroke-width="4.4" stroke-linecap="round"/><path d="M${x - 11} ${y + 6}Q${x} ${y - 12} ${x + 11} ${y + 6}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${x - 11}" cy="${y + 6}" r="4.4" fill="${c}" stroke="${s}" stroke-width="1.4"/><circle cx="${x + 11}" cy="${y + 6}" r="4.4" fill="${c}" stroke="${s}" stroke-width="1.4"/></g>`;
   return `<g filter="url(#jg)"><circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="${s}" stroke-width="1.6"/><path d="M${x - 4.5} ${y}L${x} ${y - 4.5}L${x + 4.5} ${y}L${x} ${y + 4.5}Z" fill="#fff" fill-opacity=".55"/><circle cx="${x - 2.4}" cy="${y - 2.6}" r="1.6" fill="#fff"/></g>`;
 }
+/* open mouth: up=0 tongue out, up=1 tongue lifted to show the webs */
+function mouthSVG(up) {
+  const OUT = 'M30 172C58 122 102 84 130 82C142 81 145 90 150 90C155 90 158 81 170 82C198 84 242 122 270 172C252 246 206 292 150 292C94 292 48 246 30 172Z';
+  const IN = 'M54 172C80 134 112 112 150 112C188 112 220 134 246 172C232 228 198 262 150 262C102 262 68 228 54 172Z';
+  const TONGUE = 'M88 190C94 164 124 158 150 163C176 158 206 164 212 190C219 226 216 276 200 308C188 331 170 341 150 341C130 341 112 331 100 308C84 276 81 226 88 190Z';
+  const LIFT = 'M88 214C80 176 100 150 126 147C138 145 144 150 150 150C156 150 162 145 174 147C200 150 220 176 212 214C194 230 106 230 88 214Z';
+  const teeth = (y, h, ws, dir) => { let x = 150 - ws.reduce((a, b) => a + b, 0) / 2, s = ''; ws.forEach((w, i) => { const m = Math.abs(x + w / 2 - 150), dy = dir * m * m * .0034; s += `<rect x="${(x + .5).toFixed(1)}" y="${(y + dy).toFixed(1)}" width="${w - 1}" height="${(h * (1 - m * .0024)).toFixed(1)}" rx="${(w * .3).toFixed(1)}" fill="url(#mTooth)"/>`; x += w }); return s };
+  return `<svg viewBox="0 0 300 380" aria-hidden="true"><defs>
+  <radialGradient id="mSkin" cx="44%" cy="34%" r="66%"><stop offset="0" style="stop-color:var(--sk2)"/><stop offset=".6" style="stop-color:var(--sk1)"/><stop offset="1" style="stop-color:var(--sk3)"/></radialGradient>
+  <radialGradient id="mFade" cx="50%" cy="50%" r="50%"><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="mMask" maskUnits="userSpaceOnUse" x="-30" y="0" width="360" height="380"><ellipse cx="150" cy="188" rx="176" ry="188" fill="url(#mFade)"/></mask>
+  <linearGradient id="mLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sk1) 50%,#8d3f40)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--sk3) 45%,#7a3034)"/><stop offset=".84" style="stop-color:color-mix(in srgb,var(--sk2) 42%,#b55c5d)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sk1) 55%,#8d3f40)"/></linearGradient>
+  <linearGradient id="mTooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dccb"/><stop offset=".5" stop-color="#f8f3ea"/><stop offset="1" stop-color="#ddd5c8"/></linearGradient>
+  <linearGradient id="mGum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d3439"/><stop offset="1" stop-color="#c46d70"/></linearGradient>
+  <radialGradient id="mTong" cx="44%" cy="46%" r="62%"><stop offset="0" stop-color="#e08a88"/><stop offset=".6" stop-color="#c8646a"/><stop offset="1" stop-color="#83333d"/></radialGradient>
+  <radialGradient id="mUnder" cx="48%" cy="50%" r="62%"><stop offset="0" stop-color="#d77f84"/><stop offset=".65" stop-color="#b4525d"/><stop offset="1" stop-color="#6f2833"/></radialGradient>
+  <filter id="mB1" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="380"><feGaussianBlur stdDeviation="1"/></filter><filter id="mB3" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="380"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="mB8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="-30" y="-20" width="360" height="420"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="mBud" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".34" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .8  0 0 0 0 .8  2.2 0 0 0 -1.05"/></filter>
+  <clipPath id="mIn"><path d="${IN}"/></clipPath><clipPath id="mLipC"><path d="${OUT}"/></clipPath><clipPath id="mT"><path d="${TONGUE}"/></clipPath><clipPath id="mL"><path d="${LIFT}"/></clipPath></defs>
+  <g mask="url(#mMask)"><rect x="-30" y="0" width="360" height="380" fill="url(#mSkin)"/>
+    <path d="M136 14C134 40 134 62 139 78M164 14C166 40 166 62 161 78" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4" filter="url(#mB3)"/><path d="M150 14V76" style="stroke:var(--sk4)" stroke-opacity=".4" stroke-width="13" filter="url(#mB8)"/>
+    <path d="M22 130C44 100 70 90 100 84M278 130C256 100 230 90 200 84" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="9" filter="url(#mB8)"/>
+    <ellipse cx="150" cy="310" rx="76" ry="13" style="fill:var(--sk4)" fill-opacity=".62" filter="url(#mB8)"/><path d="M18 152C12 172 16 190 26 206M282 152C288 172 284 190 274 206" fill="none" style="stroke:var(--sk4)" stroke-opacity=".5" stroke-width="7" filter="url(#mB8)"/></g>
+  <path d="${OUT}" fill="url(#mLip)"/>
+  <g clip-path="url(#mLipC)"><path d="M62 134C88 108 112 94 132 92M168 92C188 94 212 108 238 134" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="5" filter="url(#mB3)"/><path d="M92 262C112 280 136 284 166 281" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" filter="url(#mB3)"/>
+    <path d="${Array.from({ length: 25 }, (_, i) => { const a = Math.PI * (.08 + i * .035), c = Math.cos(a), s = Math.sin(a); return `M${(150 + c * 98).toFixed(1)} ${(172 + s * 92).toFixed(1)}L${(150 + c * 110).toFixed(1)} ${(172 + s * 112).toFixed(1)}` }).join('')}" stroke="#3a1013" stroke-opacity=".22" stroke-width="1"/></g>
+  <path d="${IN}" fill="#1a0608"/>
+  <g clip-path="url(#mIn)"><ellipse cx="150" cy="196" rx="76" ry="46" fill="#4a161c" filter="url(#mB8)"/>
+    <path d="M50 184C80 130 112 106 150 106C188 106 220 130 250 184V96H50Z" fill="url(#mGum)"/><path d="M62 166C88 138 116 127 150 127C184 127 212 138 238 166" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" filter="url(#mB1)"/>
+    ${teeth(129, 29, [17, 18, 19, 20, 24, 24, 20, 19, 18, 17], 1)}
+    <path d="M144 106C147 116 148 124 150 132C152 124 153 116 156 106Z" fill="#d98488"/><path d="M150 108V130" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+    ${up ? `<path d="M50 190C72 244 104 254 150 254C196 254 228 244 250 190V280H50Z" fill="url(#mGum)"/>${teeth(221, 21, [16, 16, 17, 15, 15, 15, 15, 17, 16, 16], -1)}<path d="M145 244C148 250 149 258 150 264C151 258 152 250 155 244Z" fill="#dd8b8f"/>` : ''}
+    <path d="${IN}" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="13" filter="url(#mB3)"/></g>
+  ${up ? `<path d="${LIFT}" fill="url(#mUnder)"/><g clip-path="url(#mL)"><path d="M150 152V226" stroke="#7a2c37" stroke-opacity=".65" stroke-width="13" filter="url(#mB3)"/><path d="M146 166C148 190 146 208 141 226H159C154 208 152 190 154 166Z" fill="#e59a9c"/><path d="M149 170V222" stroke="#fff" stroke-opacity=".4" stroke-width="1.4"/><path d="M128 164C123 182 125 200 130 216M172 164C177 182 175 200 170 216" fill="none" stroke="#5b4a82" stroke-opacity=".5" stroke-width="3.4" stroke-linecap="round" filter="url(#mB1)"/><path d="M104 172C112 158 126 153 138 154" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" filter="url(#mB3)"/></g>`
+    : `<path d="M94 250C88 282 94 318 112 338C136 358 172 356 190 338C206 318 214 284 206 250Z" fill="#000" fill-opacity=".5" filter="url(#mB8)"/><path d="${TONGUE}" fill="url(#mTong)"/><g clip-path="url(#mT)"><rect x="80" y="155" width="140" height="190" filter="url(#mBud)" opacity=".34"/><path d="M80 158H220V194C190 178 110 178 80 194Z" fill="#33090f" fill-opacity=".75" filter="url(#mB8)"/><path d="M150 186C147 220 152 262 150 306" fill="none" stroke="#7c2c36" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" filter="url(#mB3)"/><path d="M112 226C106 254 108 282 120 304" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="8" stroke-linecap="round" filter="url(#mB3)"/><ellipse cx="166" cy="322" rx="17" ry="6" fill="#fff" fill-opacity=".32" filter="url(#mB3)"/></g>`}
+  </svg>`;
+}
+/* torso: a close crop of the planner's body, with its own ids so both can be on the page */
+function torsoSVG() {
+  return bodySVG('front').replace(/\bb(Skin|Key|Rim|Floor|Clip|Sculpt|Soft|Drop)\b/g, 't$1').replace('viewBox="0 0 300 570"', 'viewBox="60 85 180 228" style="overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 80%,transparent),linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect"');
+}
+const ballSVG = (x, y, c, s, r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="1.5"/><circle cx="${x - r * .3}" cy="${y - r * .35}" r="${r * .28}" fill="#fff"/>`;
+/* shapes the basic jewellery set does not cover */
+function spotSVG(q, tone, type) {
+  const [, c, s] = TONES[tone], g = h => `<g filter="url(#jg)">${h}</g>`;
+  if (q.pts) return q.pts.map(([x, y]) => jewelSVG({ x, y }, tone, /hoop/i.test(type) ? 'Hoop' : 'stud')).join('');
+  if (q.twin) return g(ballSVG(q.x - q.twin, q.y, c, s, 6.5) + ballSVG(q.x + q.twin, q.y, c, s, 6.5));
+  if (q.ball) return g(ballSVG(q.x, q.y, c, s, 8));
+  if (q.big) return g(`<circle cx="${q.x}" cy="${q.y}" r="17" fill="none" stroke="${s}" stroke-width="4.6"/><circle cx="${q.x}" cy="${q.y}" r="17" fill="none" stroke="${c}" stroke-width="2.6"/>`);
+  if (/surface bar/i.test(type)) return g(ballSVG(q.x - 12, q.y, c, s, 5) + ballSVG(q.x + 12, q.y, c, s, 5));
+  if (/^straight barbell/i.test(type)) return g(`<path d="M${q.x - 11} ${q.y}H${q.x + 11}" stroke="${s}" stroke-width="4"/><path d="M${q.x - 11} ${q.y}H${q.x + 11}" stroke="${c}" stroke-width="2.2"/>` + ballSVG(q.x - 12, q.y, c, s, 4.6) + ballSVG(q.x + 12, q.y, c, s, 4.6));
+  return jewelSVG(q, tone, type);
+}
+/* itemised look: pairs of dermals or nipples use the studio's pair price */
+function lookLines() {
+  const out = [], grp = {};
+  Object.entries(P.look).forEach(([k, v]) => { const s = PI[v.area][k]; if (s.grp) (grp[s.grp] = grp[s.grp] || []).push(s); else out.push([pName(s), s.p]) });
+  Object.entries(grp).forEach(([g, a]) => { const pairs = Math.floor(a.length / 2); for (let i = 0; i < pairs; i++) out.push(PAIR[g]); if (a.length % 2) out.push([pName(a[a.length - 1]), a[a.length - 1].p]) });
+  return out;
+}
 function buildPierce() {
   const f = $('#pfig'); const area = P.area;
-  f.innerHTML = (area === 'ear' ? earSVG() : faceSVG()) + '<svg class="ov" viewBox="0 0 300 380" aria-hidden="true"><defs><filter id="jg" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".6"/></filter></defs><g id="jov"></g></svg>';
+  f.innerHTML = ({ ear: earSVG, face: faceSVG, mouth: () => mouthSVG(P.up), body: torsoSVG }[area]()) + '<svg class="ov" viewBox="0 0 300 380" aria-hidden="true"><defs><filter id="jg" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".6"/></filter></defs><g id="jov"></g></svg>';
   Object.entries(PI[area]).forEach(([k, s]) => {
     const b = document.createElement('button'); b.className = 'hs'; b.style.left = (s.x / 300 * 100) + '%'; b.style.top = (s.y / 380 * 100) + '%';
     b.setAttribute('aria-label', s.n); b.dataset.k = k; b.innerHTML = `<span class="num"></span><span class="tip">${s.n}</span>`;
-    b.onclick = () => { if (P.sel === k && !P.look[k]) { toggleLook(k) } else P.sel = k; paintPierce() }; f.appendChild(b)
+    if (s.up !== undefined && s.up !== P.up) b.style.display = 'none';
+    b.onclick = () => { if (P.sel === k && !P.look[k]) { toggleLook(k); paintPierce() } else pickSpot(k) }; f.appendChild(b)
   });
-  if (!PI[area][P.sel]) P.sel = Object.keys(PI[area])[area === 'ear' ? 9 : 0];
+  if (area === 'mouth') { const b = document.createElement('button'); b.className = 'pill liftbtn'; b.textContent = P.up ? 'Tongue out' : 'Lift the tongue'; b.onclick = () => pickSpot(P.up ? 'tongue' : 'web'); f.appendChild(b) }
+  if (!PI[area][P.sel]) P.sel = FIRST[area];
   paintPierce();
 }
+function pickSpot(k) { const s = PI[P.area][k]; P.sel = k; if (s.up !== undefined && s.up !== P.up) { P.up = s.up; buildPierce() } else paintPierce() }
 function toggleLook(k, jewel) { const s = PI[P.area][k]; if (P.look[k]) delete P.look[k]; else P.look[k] = { area: P.area, jewel: jewel || s.j[0] } }
 function paintPierce() {
   const spots = PI[P.area]; const s = spots[P.sel]; const keys = Object.keys(P.look);
   $$('#pfig .hs').forEach(b => { const on = !!P.look[b.dataset.k]; b.classList.toggle('on', false); b.classList.toggle('act', false); b.setAttribute('aria-pressed', b.dataset.k === P.sel); b.style.opacity = on && b.dataset.k !== P.sel ? .0001 : 1 });
   const sel = $(`#pfig .hs[data-k="${P.sel}"]`); if (sel) { sel.classList.add('on', 'act'); $('.num', sel).textContent = keys.includes(P.sel) ? keys.indexOf(P.sel) + 1 : '' }
-  $('#jov').innerHTML = Object.entries(P.look).filter(([k]) => spots[k]).map(([k, v]) => { const q = spots[k], g = jewelSVG(q, P.tone, v.jewel); return P.area === 'face' ? `<g transform="translate(${q.x} ${q.y}) rotate(${q.rot || 0}) scale(.8) translate(${-q.x} ${-q.y})">${g}</g>` : g }).join('');
+  $('#jov').innerHTML = Object.entries(P.look).filter(([k]) => spots[k] && (spots[k].up === undefined || spots[k].up === P.up)).map(([k, v]) => { const q = spots[k], g = spotSVG(q, P.tone, v.jewel); return P.area !== 'ear' ? `<g transform="translate(${q.x} ${q.y}) rotate(${q.rot || 0}) scale(${P.area === 'face' ? .8 : 1}) translate(${-q.x} ${-q.y})">${g}</g>` : g }).join('');
   const inLook = P.look[P.sel]; const cur = inLook ? inLook.jewel : (paintPierce.pick && paintPierce.pick.k === P.sel ? paintPierce.pick.j : s.j[0]);
-  $('#ppanel').innerHTML = `<p class="mono" style="color:var(--mut);margin-bottom:8px">${P.area === 'ear' ? 'Ear' : 'Face'} piercing</p>
+  $('#ppanel').innerHTML = `<p class="mono" style="color:var(--mut);margin-bottom:8px">${AREA_N[P.area]} piercings</p>
+   <div class="menu" id="pmenu">${Object.entries(spots).map(([k, q]) => `<button class="pill" data-k="${k}" aria-pressed="${k === P.sel}">${P.look[k] ? '&#10003; ' : ''}${q.n}<small>${R(q.p)}</small></button>`).join('')}</div>
    <h3>${s.n}</h3><p class="sub">${s.desc}</p>
-   <div class="price">${R(s.p)} <small>Example piercing fee</small></div>
+   <div class="price">${R(s.p)} <small>${NOTE[s.grp] || 'Flow Inc Ink price list'}</small></div>
    <div class="kv"><div><small>Jewellery</small><span class="pills" id="jw">${s.j.map(j => `<button class="pill" style="padding:8px 14px;font-size:.85rem" aria-pressed="${j === cur}" data-j="${j}">${j}</button>`).join('')}</span></div>
    <div><small>Healing</small><span>${s.heal}. It varies a lot from person to person.</span></div>
    <div><small>Aftercare</small><span>${GEN_CARE} ${s.care}</span></div></div>
    <button class="btn ${inLook ? 'ghost' : 'pri'}" id="addLook">${inLook ? 'Remove from my look' : 'Add to my look'}</button>
    <p class="disclaimer">${SAFE}</p>`;
+  const menu = $('#pmenu'); $$('.pill', menu).forEach(b => b.onclick = () => pickSpot(b.dataset.k)); const mi = $('[aria-pressed=true]', menu); menu.scrollLeft = mi.offsetLeft - menu.clientWidth / 2 + mi.offsetWidth / 2;
   $$('#jw .pill').forEach(b => b.onclick = () => { paintPierce.pick = { k: P.sel, j: b.dataset.j }; if (P.look[P.sel]) P.look[P.sel].jewel = b.dataset.j; paintPierce() });
   $('#addLook').onclick = () => { toggleLook(P.sel, cur); paintPierce() };
   paintLook();
 }
-function lookTotal() { return Object.entries(P.look).reduce((a, [k, v]) => a + PI[v.area][k].p, 0) }
+function lookTotal() { return lookLines().reduce((a, l) => a + l[1], 0) }
 function paintLook() {
   const n = Object.keys(P.look).length;
   const tags = Object.entries(P.look).map(([k, v]) => `<span class="tagx">${PI[v.area][k].n} &middot; ${v.jewel.toLowerCase()}<button aria-label="Remove ${PI[v.area][k].n}" data-r="${k}">&times;</button></span>`).join('');
-  $('#look').innerHTML = `<h4>My look <b>${n ? R(lookTotal()) + ' estimate' : ''}</b></h4>
+  $('#look').innerHTML = `<h4>My look <b>${n ? R(lookTotal()) : ''}</b></h4>
    <div class="tones" role="group" aria-label="Jewellery finish">${Object.entries(TONES).map(([k, [nm, c]]) => `<button class="tone" style="background:${c}" aria-label="${nm}" title="${nm}" aria-pressed="${P.tone === k}" data-t="${k}"></button>`).join('')}<span style="font-size:.82rem;color:var(--mut)">${TONES[P.tone][0]} finish. Jewellery to confirm with your piercer.</span></div>
    <div class="lk">${tags || '<span class="empty">Tap a spot, then "Add to my look". Tap a spot twice to add it quickly.</span>'}</div>
    <button class="btn pri" id="useP" ${n ? '' : 'disabled'}>Book ${n > 1 ? 'these ' + n + ' piercings' : n ? 'this piercing' : 'my look'} ${ICON.arrow}</button>`;
@@ -593,7 +687,7 @@ function paintLook() {
   $('#useP').onclick = () => { addType('piercing'); B.svc.piercing = 'New piercing'; B.step = Math.max(2, firstInvalid()); B.done = null; renderWiz(); renderSummary(); goBook(); toast('Your look is in the booking') };
   renderSummary();
 }
-function piercingBrief() { const e = Object.entries(P.look); if (!e.length) return null; return e.map(([k, v]) => `${PI[v.area][k].n} (${v.jewel.toLowerCase()})`).join(', ') + `, ${TONES[P.tone][0].toLowerCase()}. Around ${R(lookTotal())}.` }
+function piercingBrief() { const e = Object.entries(P.look); if (!e.length) return null; return e.map(([k, v]) => `${PI[v.area][k].n} (${v.jewel.toLowerCase()})`).join(', ') + `, ${TONES[P.tone][0].toLowerCase()}. ${R(lookTotal())} on the price list.` }
 $$('.seg [data-a]').forEach(b => b.onclick = () => { P.area = b.dataset.a; P.sel = null; $$('.seg [data-a]').forEach(x => x.setAttribute('aria-pressed', x === b)); const f = $('#pfig'); if (!REDUCED) { f.style.transition = 'transform .35s, opacity .35s'; f.style.opacity = 0; f.style.transform = 'rotateY(70deg)'; setTimeout(() => { buildPierce(); f.style.transform = ''; f.style.opacity = 1 }, 330) } else buildPierce() });
 (function tilt() { // gentle 3D turn toward the pointer
   if (REDUCED) return; const f = $('#pfig'), st = $('#pstage');
@@ -637,14 +731,14 @@ function quote() { // estimate lines for the summary, message and owner view
   }
   if (has('piercing')) {
     const s = B.svc.piercing || '';
-    if ((/new/i.test(s) || !s) && Object.keys(P.look).length) { Object.entries(P.look).forEach(([k, v]) => { const p = PI[v.area][k].p; lines.push([PI[v.area][k].n + (/dermal/i.test(PI[v.area][k].n) ? '' : ' piercing'), R(p)]); lo += p; hi += p }); any = true }
+    if ((/new/i.test(s) || !s) && Object.keys(P.look).length) { lookLines().forEach(([n, p]) => { lines.push([n, R(p)]); lo += p; hi += p }); any = true }
     else if (/jewellery/i.test(s)) lines.push(['Jewellery change', 'Priced by jewellery']);
     else if (/check/i.test(s)) lines.push(['Check-up', 'Studio confirms']);
     else lines.push(['Piercing', 'Build a look for an estimate']);
   }
   return { lines, lo, hi, any };
 }
-const depositAmt = () => has('tattoo') ? 500 : 200; // example deposit
+const depositAmt = () => has('tattoo') ? 500 : 100; // example deposit
 function briefFor(t) { return t === 'tattoo' ? (/consult|touch/i.test(B.svc.tattoo || '') ? null : tattooBrief()) : piercingBrief() }
 const summaryDt = () => B.date && B.time != null ? `${fmtDate(B.date)}, ${pad(B.time)}:00` : null;
 function bookingMsg() {
@@ -672,7 +766,7 @@ function renderWiz() {
   const w = $('#wizard'); if (B.done) return renderDone(); let h = prog();
   if (B.step === 1) {
     const sel = B.types.length === 2 ? 'both' : B.types[0] || '';
-    h += head('What are you booking?', 'Pick one, or both in the same visit.');
+    h += head('What are you booking?', 'Pick one, or both in the same visit. Small tattoos and piercings can walk in too, booking just holds your spot.');
     h += `<div class="opts">${[['tattoo', 'Tattoo', 'New work, touch-ups, cover-ups', 'koi-fineline'], ['piercing', 'Piercing', 'Ear, face and jewellery', 'curated-ear'], ['both', 'Both', 'Ink and a piercing, one visit', 'hand-sleeve']].map(([k, n, d, img]) => `<button class="opt big" data-type="${k}" aria-pressed="${sel === k}"><img src="${src(img)}" alt=""><span class="tick">${ICON.tick}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div>`;
   }
   if (B.step === 2) {
@@ -780,7 +874,7 @@ function icsDownload() {
 function renderSummary() {
   const s = $('#summary'); if (!s) return; const row = (k, v) => `<dt>${k}</dt><dd class="${v ? '' : 'empty'}">${v || 'Not chosen yet'}</dd>`; const q = quote();
   s.innerHTML = `<h4>Your booking</h4><dl>${row('What', B.types.map(t => TYPES[t].n).join(' + '))}${row('Service', B.types.length && B.types.every(t => B.svc[t]) ? B.types.map(t => B.svc[t]).join(', ') : null)}${row('With', B.types.length && B.types.every(t => B.art[t]) ? B.types.map(t => B.art[t]).join(', ') : null)}${row('When', summaryDt())}</dl>
-   <div class="rule"></div><div class="total"><dt>Estimated total</dt><div class="big" id="sumTot">${q.any ? range(q.lo, q.hi) : '&ndash;'}</div><small>${q.any ? 'Example rates. The studio confirms your price.' : 'Plan a tattoo or build a look to see one.'}</small>
+   <div class="rule"></div><div class="total"><dt>Estimated total</dt><div class="big" id="sumTot">${q.any ? range(q.lo, q.hi) : '&ndash;'}</div><small>${q.any ? (has('tattoo') ? 'Tattoo rates are examples, piercing prices are from the studio list.' : 'From the Flow Inc Ink price list.') : 'Plan a tattoo or build a look to see one.'}</small>
    ${q.lines.length ? `<div class="lines">${q.lines.map(l => `<div><span>${esc(l[0])}</span><span>${esc(l[1])}</span></div>`).join('')}</div>` : ''}</div>
    <div class="rule"></div><p class="ctr">Rather chat? <a href="${waLink('Hi Flow Inc Ink, I would like to book.')}" target="_blank" rel="noopener">WhatsApp</a>, <a href="${mailLink('Booking enquiry')}" target="_blank" rel="noopener">email</a> or <a href="${igLink}" target="_blank" rel="noopener">Instagram</a>.</p>`;
   const any = q.any || T.pieces.length || Object.keys(P.look).length; const tot = q.any ? q : (() => { let lo = 0, hi = 0; if (T.pieces.length) { const e = estimate(); lo += e.plo; hi += e.phi } lo += lookTotal(); hi += lookTotal(); return { lo, hi } })();
@@ -796,7 +890,7 @@ function mockData() {
 function renderMocks() {
   const m = mockData(); const ph = t => `<i class="ph">${t}</i>`; const cap = s => s[0].toUpperCase() + s.slice(1);
   const sets = {
-    confirm: [['Today', null], [`Hi ${m.name}, your booking with Flow Inc Ink is in. ${cap(m.svc)} with ${m.art}, ${m.when}.\nRef ${m.ref}.\nWe are at Shop M3a, Boulders Shopping Centre, Midrand. Directions: ${ph('maps link')}\nNeed to change it? Just reply here.`, '09:41'], ['Thank you, see you then!', '09:42', 1]],
+    confirm: [['Today', null], [`Hi ${m.name}, your booking with Flow Inc Ink is in. ${cap(m.svc)} with ${m.art}, ${m.when}.\nRef ${m.ref}.\nWe are at Shop M3a, Boulders Shopping Centre, Midrand, next to Old Mutual. Directions: ${ph('maps link')}\nNeed to change it? Just reply here.`, '09:41'], ['Thank you, see you then!', '09:42', 1]],
     remind: [['The day before', null], [`Hi ${m.name}, a reminder that you are booked tomorrow, ${m.when}, with ${m.art}.\nPlease eat beforehand and wear something that gives easy access to the spot.\nReply YES to confirm or tell us if you need to move it.`, '16:00'], ['YES, see you tomorrow', '16:08', 1], ['Great, you are confirmed. See you then.', '16:08']],
     care: m.tat ? [['After your visit', null], [`Hi ${m.name}, thank you for coming in today. Keep your wrap on as your artist told you and follow the aftercare sheet you were given.`, '18:30'], ['Day 3', null], ['A quick check-in: how is it feeling? Keep it clean and avoid picking or scratching. Reply with any questions or a photo.', '10:00'], ['Week 2', null], [`Healing check. If you would like a touch-up look, we can book it here: ${ph('rebook link')}`, '10:00']]
       : [['After your visit', null], [`Hi ${m.name}, thank you for coming in today. Clean it the way your piercer showed you and leave the jewellery in.`, '18:30'], ['Day 3', null], ['A quick check-in: how is it feeling? Reply with any questions or a photo.', '10:00'], ['Week 6', null], [`Time for a check-up? Book a quick look at how it is settling: ${ph('rebook link')}`, '10:00']]
@@ -811,7 +905,7 @@ $$('#wtabs .tab').forEach(b => b.onclick = () => { wtab = b.dataset.w; renderMoc
 /* ---------- owner view (demo data) ---------- */
 const OW = [
   { id: 1, t: '10:00', who: 'Demo client A', what: 'New tattoo, forearm', a: ['Artist 1'], st: ['Confirmed', 'g'], dep: 'Deposit paid', via: 'WhatsApp', est: 'R1 350 to R1 800' },
-  { id: 2, t: '11:00', who: 'Demo client B', what: 'Helix and lobe', a: ['Piercer 1'], st: ['Confirmed', 'g'], dep: 'Deposit paid', via: 'Instagram', est: 'R600' },
+  { id: 2, t: '11:00', who: 'Demo client B', what: 'Helix and lobe', a: ['Piercer 1'], st: ['Confirmed', 'g'], dep: 'Deposit paid', via: 'Instagram', est: 'R400' },
   { id: 3, t: '13:00', who: 'Demo client C', what: 'Cover-up consult', a: ['Artist 2'], st: ['Waiting on you', 'o'], dep: 'Deposit pending', via: 'Email', est: 'Quote' },
   { id: 4, t: '15:00', who: 'Demo client D', what: 'Touch-up', a: ['Artist 1'], st: ['Confirmed', 'g'], dep: 'Deposit paid', via: 'Walk-in', est: 'Quote' }
 ];
